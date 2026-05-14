@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus API | Intercambio de Información</title>
+    <meta name="description" content="Práctica de implementación de un servicio web moderno con intercambio de datos JSON.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Nexus Web Service</h1>
+            <p class="subtitle">Intercambio de datos bidireccional en tiempo real</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Columna Izquierda: Formulario (POST) -->
+            <section class="card" id="post-section">
+                <h2 class="section-title">
+                    <span>📡</span> Enviar Datos
+                </h2>
+                <form id="service-form">
+                    <div class="form-group">
+                        <label for="name">Nombre del Servicio</label>
+                        <input type="text" id="name" placeholder="Ej. Quantum Compute" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Precio (USD)</label>
+                        <input type="number" id="price" placeholder="99.99" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Descripción</label>
+                        <textarea id="description" rows="3" placeholder="Describe brevemente el servicio..."></textarea>
+                    </div>
+                    <button type="submit" id="submit-btn">
+                        <span id="btn-text">Registrar en Servidor</span>
+                        <div class="loader" id="loader"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Columna Derecha: Lista de Datos (GET) -->
+            <section class="card" id="get-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h2 class="section-title" style="margin-bottom: 0;">
+                        <span>📥</span> Servidor Cloud
+                    </h2>
+                    <button id="refresh-btn" style="width: auto; padding: 0.5rem 1rem; font-size: 0.8rem; background: var(--glass);">
+                        Actualizar
+                    </button>
+                </div>
+                <div id="data-container">
+                    <ul class="data-list" id="data-list">
+                        <!-- Los datos se cargarán aquí dinámicamente -->
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast">¡Operación exitosa!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
